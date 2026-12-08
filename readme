@@ -1,0 +1,43 @@
+# FlowBoard
+
+Agenda e quadro de tarefas em HTML, CSS e JavaScript puro, com página inicial, login local e dados separados por usuário.
+
+## Funcionalidades
+- Página inicial com demonstração (quadro, calendário e modo foco). Tudo é liberado depois do login.
+- Criar conta e entrar. Cada conta tem suas próprias tarefas, projetos e preferências.
+- Quadro Kanban com arrastar e soltar e botões ‹ › (funcionam também no celular).
+- Busca e filtros de prioridade, status e categoria.
+- Projetos separados (criar e excluir).
+- Calendário mensal com agenda por dia.
+- Painel de produtividade.
+- Subtarefas com progresso.
+- Prazo, lembrete por notificação do navegador e repetição diária, semanal ou mensal.
+- Modo foco com timer de 25 minutos e botão para concluir a tarefa em foco.
+- Tema claro e escuro (segue o sistema na primeira visita).
+- Backup JSON: exportar e importar.
+- Atalhos: `N` nova tarefa, `/` buscar, `Espaço` iniciar/pausar foco, `R` reiniciar foco.
+
+## Executar
+Os módulos JavaScript precisam de um servidor local. Na pasta do projeto:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abra http://localhost:8000. No VS Code também funciona a extensão Live Server.
+
+## Organização
+- `index.html`: página inicial, aplicativo e janelas.
+- `css/styles.css`: visual, temas e responsivo.
+- `js/main.js`: decide entre página inicial e aplicativo; login, cadastro e demonstração.
+- `js/auth.js`: contas locais (senha com PBKDF2 + salt).
+- `js/app.js`: quadro, calendário, produtividade, foco, lembretes e backup.
+- `js/storage.js`: leitura e gravação por usuário no `localStorage`, validação dos dados e migração da versão antiga.
+
+## Dados da versão anterior
+Se você já usava o FlowBoard sem login, as tarefas e projetos antigos passam automaticamente para a **primeira conta criada** neste navegador.
+
+## Limites importantes
+- **O login é local.** Ele separa os dados por pessoa neste navegador, mas não protege de quem tem acesso ao computador, e não há recuperação de senha. Segurança real exige backend, banco de dados e HTTPS.
+- Os dados não sincronizam entre aparelhos. Use o backup para levar seus dados.
+- Lembretes só disparam com o navegador aberto e as notificações permitidas.

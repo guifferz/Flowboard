@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FlowBoard — sua agenda, suas tarefas e seu foco em um só lugar.">
+  <title>FlowBoard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    try {
+      const saved = localStorage.getItem("flowboard:theme");
+      const prefersDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light");
+    } catch { document.documentElement.dataset.theme = "light"; }
+  </script>
+</head>
+<body>
+
+  <!-- ===================== PÁGINA INICIAL (antes do login) ===================== -->
+  <div id="landing" class="landing" hidden>
+    <header class="land-nav">
+      <a class="brand" href="#" aria-label="FlowBoard"><span class="brand-mark">F</span><span>FlowBoard</span></a>
+      <div class="land-nav-actions">
+        <button id="land-theme" class="ghost" type="button" aria-label="Alternar tema">◐</button>
+        <button class="ghost" type="button" data-go-auth="login">Entrar</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">AGENDA · TAREFAS · FOCO</p>
+        <h1>Organize seu dia, <em>no seu ritmo.</em></h1>
+        <p class="lead">Um quadro leve para planejar tarefas, acompanhar prazos e manter o foco, sem complicação e sem pressa.</p>
+        <ul class="hero-points">
+          <li>Quadro com arrastar e soltar</li>
+          <li>Calendário com seus prazos</li>
+          <li>Modo foco para trabalhar sem distração</li>
+        </ul>
+      </div>
+
+      <div class="auth-card" id="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" role="tab" class="active" data-auth="login" aria-selected="true">Entrar</button>
+          <button type="button" role="tab" data-auth="register" aria-selected="false">Criar conta</button>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate hidden>
+          <label for="login-email">E-mail</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+          <label for="login-password">Senha</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+          <p class="auth-error" role="alert" hidden></p>
+          <button class="primary wide" type="submit">Entrar</button>
+        </form>
+
+        <form id="register-form" class="auth-form" novalidate>
+          <label for="register-name">Como podemos te chamar?</label>
+          <input id="register-name" name="name" type="text" autocomplete="name" maxlength="40" placeholder="Seu nome" required>
+          <label for="register-email">E-mail</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+          <div class="field-row">
+            <div><label for="register-password">Senha</label><input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="8+ caracteres" required></div>
+            <div><label for="register-confirm">Repita a senha</label><input id="register-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Confirme" required></div>
+          </div>
+          <p class="auth-error" role="alert" hidden></p>
+          <button class="primary wide" type="submit">Criar minha conta</button>
+        </form>
+
+        <p class="auth-note">Sua conta e suas tarefas ficam salvas só neste navegador. Não há sincronização entre aparelhos.</p>
+      </div>
+    </section>
+
+    <section class="demo" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title">Veja como funciona</h2>
+        <p class="muted">Uma amostra do que você libera ao entrar.</p>
+      </div>
+      <div class="demo-tabs" role="tablist">
+        <button type="button" role="tab" class="active" data-demo="board" aria-selected="true">📋 Quadro</button>
+        <button type="button" role="tab" data-demo="calendar" aria-selected="false">📅 Calendário</button>
+        <button type="button" role="tab" data-demo="focus" aria-selected="false">🎯 Modo foco</button>
+      </div>
+
+      <div class="demo-frame">
+        <span class="demo-badge">Demonstração · entre para usar de verdade</span>
+
+        <div id="demo-board" class="demo-panel active">
+          <div class="board">
+            <section class="column" data-status="todo"><header><div><span class="column-number">2</span><h2>A fazer</h2></div></header>
+              <ul class="task-list">
+                <li class="task-card p-high"><h3>Entregar relatório de vendas</h3><div class="task-meta"><span class="priority-pill high">Alta</span><span class="category-pill">Trabalho</span><span class="due-pill">📅 12 dez</span></div></li>
+                <li class="task-card p-low"><h3>Marcar consulta</h3><div class="task-meta"><span class="priority-pill low">Baixa</span><span class="category-pill">Saúde</span></div></li>
+              </ul></section>
+            <section class="column" data-status="doing"><header><div><span class="column-number">1</span><h2>Em andamento</h2></div></header>
+              <ul class="task-list">
+                <li class="task-card p-medium"><h3>Estudar para a prova</h3><div class="task-meta"><span class="priority-pill medium">Média</span><span class="category-pill">Estudos</span></div><div class="sub-progress"><span>2/3 etapas</span><i style="--pct:66%"></i></div></li>
+              </ul></section>
+            <section class="column" data-status="done"><header><div><span class="column-number">1</span><h2>Concluído</h2></div></header>
+              <ul class="task-list">
+                <li class="task-card p-medium is-done"><h3>Organizar a semana</h3><div class="task-meta"><span class="priority-pill medium">Média</span><span class="category-pill">Pessoal</span></div></li>
+              </ul></section>
+          </div>
+        </div>
+
+        <div id="demo-calendar" class="demo-panel">
+          <div class="panel">
+            <div class="calendar-head"><h2 id="demo-month"></h2></div>
+            <div class="calendar-grid" id="demo-calendar-grid"></div>
+          </div>
+        </div>
+
+        <div id="demo-focus" class="demo-panel">
+          <div class="focus-panel panel">
+            <p class="eyebrow">UMA COISA DE CADA VEZ</p><h2>Modo foco</h2>
+            <p class="muted">Blocos de 25 minutos para avançar com calma.</p>
+            <div class="timer">25:00</div>
+            <div class="timer-actions"><span class="primary">▶ Iniciar</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <article class="feature"><span>🗂️</span><h3>Vários projetos</h3><p>Separe trabalho, estudos e vida pessoal sem misturar as tarefas.</p></article>
+      <article class="feature"><span>✅</span><h3>Subtarefas</h3><p>Quebre o que é grande em passos pequenos e veja o progresso.</p></article>
+      <article class="feature"><span>🔔</span><h3>Lembretes</h3><p>Avisos do navegador no dia do prazo ou uma hora antes.</p></article>
+      <article class="feature"><span>🔁</span><h3>Repetição</h3><p>Tarefas diárias, semanais ou mensais que voltam sozinhas.</p></article>
+      <article class="feature"><span>📊</span><h3>Produtividade</h3><p>Acompanhe o que foi concluído e o que precisa de atenção.</p></article>
+      <article class="feature"><span>💾</span><h3>Backup</h3><p>Exporte seus dados em um arquivo e restaure quando quiser.</p></article>
+    </section>
+
+    <footer class="land-footer">FlowBoard · Feito para tirar planos do papel, um passo de cada vez.</footer>
+  </div>
+
+  <!-- ===================== APLICATIVO (depois do login) ===================== -->
+  <div id="app" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FlowBoard início"><span class="brand-mark">F</span><span>FlowBoard</span></a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="board" type="button"><span>📋</span> Quadro</button>
+        <button class="nav-item" data-view="calendar" type="button"><span>📅</span> Calendário</button>
+        <button class="nav-item" data-view="stats" type="button"><span>📊</span> Produtividade</button>
+        <button class="nav-item" data-view="focus" type="button"><span>🎯</span> Modo foco</button>
+      </nav>
+
+      <div class="side-section">
+        <div class="side-heading">PROJETOS <button id="add-project" class="tiny-button" type="button" aria-label="Adicionar projeto">＋</button></div>
+        <div id="project-list" class="project-list"></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-chip">
+          <span class="avatar" id="user-avatar">?</span>
+          <span class="user-name" id="user-name"></span>
+          <button id="logout" class="link-button" type="button">Sair</button>
+        </div>
+        <div class="storage-note"><span class="status-dot"></span><span>Salvo neste navegador</span></div>
+        <button id="backup-export" class="side-action" type="button">⇩ Exportar backup</button>
+        <label class="side-action import-label">⇧ Importar backup<input id="backup-import" type="file" accept="application/json"></label>
+        <button id="theme-toggle" class="side-action" type="button">◐ Alternar tema</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today-label"></p>
+          <h1 id="view-title">Meu quadro</h1>
+        </div>
+        <div class="top-actions">
+          <label class="search-wrap"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Buscar tarefas…" aria-label="Buscar tarefas"></label>
+          <button id="new-task" class="primary" type="button">＋ Nova tarefa</button>
+        </div>
+      </header>
+
+      <section class="toolbar" id="board-toolbar">
+        <div class="filters">
+          <select id="priority-filter" aria-label="Filtrar prioridade">
+            <option value="all">Todas as prioridades</option><option value="high">Alta prioridade</option><option value="medium">Média prioridade</option><option value="low">Baixa prioridade</option>
+          </select>
+          <select id="status-filter" aria-label="Filtrar status">
+            <option value="all">Todos os status</option><option value="todo">A fazer</option><option value="doing">Em andamento</option><option value="done">Concluído</option>
+          </select>
+          <select id="category-filter" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option></select>
+        </div>
+        <div class="progress-inline"><span><b id="stat-done">0</b>/<b id="stat-total">0</b> concluídas</span><div class="progress-track"><i id="bar-fill"></i></div><b id="progress-percent">0%</b></div>
+      </section>
+
+      <section id="view-board" class="view active">
+        <div class="board" id="board">
+          <section class="column" data-status="todo"><header><div><span class="column-number" data-count="todo">0</span><h2>A fazer</h2></div></header><ul class="task-list" data-list="todo"></ul></section>
+          <section class="column" data-status="doing"><header><div><span class="column-number" data-count="doing">0</span><h2>Em andamento</h2></div></header><ul class="task-list" data-list="doing"></ul></section>
+          <section class="column" data-status="done"><header><div><span class="column-number" data-count="done">0</span><h2>Concluído</h2></div></header><ul class="task-list" data-list="done"></ul></section>
+        </div>
+      </section>
+
+      <section id="view-calendar" class="view">
+        <div class="panel calendar-panel">
+          <div class="calendar-head"><button id="cal-prev" class="ghost" type="button" aria-label="Mês anterior">←</button><h2 id="calendar-month"></h2><button id="cal-next" class="ghost" type="button" aria-label="Próximo mês">→</button><button id="cal-today" class="ghost" type="button">Hoje</button></div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+          <div class="calendar-agenda"><h3 id="agenda-title">Tarefas do dia</h3><div id="agenda-list"></div></div>
+        </div>
+      </section>
+
+      <section id="view-stats" class="view">
+        <div class="stats-grid">
+          <article class="metric panel"><span>Tarefas no total</span><strong id="metric-total">0</strong><small>No projeto selecionado</small></article>
+          <article class="metric panel"><span>Concluídas</span><strong id="metric-done">0</strong><small id="metric-rate">0% de conclusão</small></article>
+          <article class="metric panel"><span>Em andamento</span><strong id="metric-doing">0</strong><small>Atividades em execução</small></article>
+          <article class="metric panel"><span>Atrasadas</span><strong id="metric-late">0</strong><small>Merecem um carinho</small></article>
+        </div>
+        <div class="panel analytics"><h2>Distribuição das tarefas</h2><div id="status-bars"></div><h2>Prioridades</h2><div id="priority-bars"></div></div>
+      </section>
+
+      <section id="view-focus" class="view">
+        <div class="focus-panel panel">
+          <p class="eyebrow">UMA COISA DE CADA VEZ</p><h2>Modo foco</h2><p class="muted">Reserve um bloco de tempo para avançar sem distrações.</p>
+          <div class="timer" id="timer-display">25:00</div>
+          <div class="timer-actions"><button id="timer-start" class="primary" type="button">▶ Iniciar</button><button id="timer-reset" class="ghost" type="button">↺ Reiniciar</button></div>
+          <div class="focus-task">
+            <label for="focus-task-select">Tarefa em foco</label>
+            <select id="focus-task-select"><option value="">Escolha uma tarefa</option></select>
+            <button id="focus-done" class="ghost" type="button" disabled>Marcar como concluída</button>
+          </div>
+          <p class="muted small">Dica: <kbd>Espaço</kbd> inicia ou pausa e <kbd>R</kbd> reinicia.</p>
+        </div>
+      </section>
+
+      <footer class="footer">FlowBoard · Atalhos: <kbd>N</kbd> nova tarefa · <kbd>/</kbd> buscar</footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="modal">
+    <form id="task-form">
+      <div class="modal-head"><div><p class="eyebrow">ORGANIZE SUA ROTINA</p><h2 id="dialog-title">Nova tarefa</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Fechar">×</button></div>
+      <label for="f-title">Título</label><input id="f-title" name="title" maxlength="100" required placeholder="O que precisa ser feito?">
+      <label for="f-desc">Descrição</label><textarea id="f-desc" name="desc" rows="2" maxlength="500" placeholder="Adicione alguns detalhes…"></textarea>
+      <div class="form-grid">
+        <div><label for="f-priority">Prioridade</label><select id="f-priority" name="priority"><option value="low">Baixa</option><option value="medium" selected>Média</option><option value="high">Alta</option></select></div>
+        <div><label for="f-status">Status</label><select id="f-status" name="status"><option value="todo">A fazer</option><option value="doing">Em andamento</option><option value="done">Concluído</option></select></div>
+        <div><label for="f-due">Prazo</label><input id="f-due" name="due" type="date"></div>
+        <div><label for="f-category">Categoria</label><input id="f-category" name="category" maxlength="30" list="category-options" placeholder="Ex.: Trabalho"><datalist id="category-options"><option>Trabalho</option><option>Estudos</option><option>Pessoal</option><option>Saúde</option><option>Finanças</option></datalist></div>
+      </div>
+      <label for="f-tags">Etiquetas <small class="muted">(separe por vírgulas)</small></label><input id="f-tags" name="tags" placeholder="urgente, planejamento, ideia">
+      <label for="f-subtasks">Subtarefas <small class="muted">(uma por linha)</small></label><textarea id="f-subtasks" name="subtasks" rows="3" placeholder="Pesquisar referências&#10;Executar primeira etapa&#10;Revisar resultado"></textarea>
+      <div class="form-grid">
+        <div><label for="f-reminder">Lembrete</label><select id="f-reminder" name="reminder"><option value="none">Sem lembrete</option><option value="day">No dia do prazo</option><option value="hour">1 hora antes</option></select></div>
+        <div><label for="f-repeat">Repetição</label><select id="f-repeat" name="repeat"><option value="none">Não repetir</option><option value="daily">Diariamente</option><option value="weekly">Semanalmente</option><option value="monthly">Mensalmente</option></select></div>
+      </div>
+      <p class="form-hint">Lembretes e repetição precisam de um prazo. Os avisos usam as notificações do navegador, quando permitidas.</p>
+      <div class="modal-actions"><button type="button" class="ghost" id="cancel">Cancelar</button><button type="submit" class="primary">Salvar tarefa</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" class="modal compact-modal">
+    <form id="project-form">
+      <div class="modal-head"><h2>Novo projeto</h2><button type="button" class="close-button" id="close-project" aria-label="Fechar">×</button></div>
+      <label for="project-name">Nome do projeto</label><input id="project-name" maxlength="40" required placeholder="Ex.: Faculdade">
+      <div class="modal-actions"><button type="button" class="ghost" id="cancel-project">Cancelar</button><button class="primary" type="submit">Criar projeto</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
